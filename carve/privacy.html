@@ -15,10 +15,11 @@
 
     <p>
       CardialOS is a personal cardiac-monitoring app. This policy explains what data CardialOS uses and how it
-      is handled. The short version: <strong>your health data stays on your device</strong>, except a lab
-      report you choose to read, which is sent to Google Gemini (see <em>Lab reports</em> below). CardialOS has
-      an account so it can keep you signed in — signing in does not
-      upload your health data, and we never receive, store, or transmit it. We do collect
+      is handled. The short version: once you sign in, <strong>CardialOS sends the health data it reads
+      from Apple Health to your CardialOS account on our server</strong>, which works out your recovery,
+      training load, and fitness (see <em>What is sent to our server</em> below). We never sell it, never
+      use it for advertising, and never send it to our analytics providers. A lab report you choose to
+      read is also sent to Google Gemini (see <em>Lab reports</em> below). We do collect
       anonymized product-usage and crash diagnostics to keep the app working well — never your health
       values (see <em>Analytics &amp; diagnostics</em> below).
     </p>
@@ -31,25 +32,54 @@
     <ul>
       <li>Heart rate, resting heart rate, and heart-rate variability (HRV)</li>
       <li>VO₂max / cardio-fitness, respiratory rate, and blood-oxygen (SpO₂)</li>
-      <li>Sleep, wrist temperature, steps, active energy, and distance</li>
+      <li>Sleep, wrist temperature, steps, flights climbed, exercise minutes, active energy, and distance</li>
       <li>Workouts and their associated samples (e.g. heart rate, pace, power)</li>
-      <li>ECG results and AFib History, if you record them on Apple Watch: the result of your latest
-        ECG (for example, sinus rhythm or AFib), its average heart rate, and your AFib History
-        estimate. CardialOS shows these on Vitals; it does not read or keep the ECG waveform.</li>
+      <li>ECG recordings and AFib History, if you record them on Apple Watch: each ECG's result (for
+        example, sinus rhythm or AFib), its average heart rate, and its waveform (the recorded voltage
+        trace), and your AFib History estimate.</li>
     </ul>
+    <p>
+      CardialOS does <strong>not</strong> read your weight, cycle tracking, nutrition, medications, or any
+      other Apple Health data not listed above. Your weight is only what you type into your profile.
+    </p>
     <p>
       CardialOS reads this data <strong>read-only</strong>. It does not modify your health records. (A
       hidden, optional testing tool can write sample data on a device with no wearable; it is never
       used in normal operation and writes only synthetic, clearly-removable data.)
     </p>
 
+    <h2>What is sent to our server</h2>
+    <p>
+      <strong>When you are signed in</strong> and have given CardialOS access to Apple Health, it sends
+      the data listed above to your CardialOS account on our server. It starts with the last 30 days,
+      then goes back to 90 days, then sends new data as it arrives, including in the background. If you
+      look back at a day older than that, CardialOS sends those months too. When you delete a sample in
+      Apple Health, CardialOS tells our server, which then hides it (see <em>Data retention &amp;
+      deletion</em>).
+    </p>
+    <p>
+      With each sample it sends when and in which time zone it was recorded, and where it came from:
+      the app that wrote it and the model of the device (for example, an Apple Watch model). It
+      <strong>never</strong> sends your device's name.
+    </p>
+    <p>
+      CardialOS also saves to your account what you enter in the app: your threshold heart rates and
+      method choices, your activity level, training status and device, the cycle details you enter
+      (whether you track a cycle, period start dates, and cycle length), your water log, and the effort
+      ratings you give workouts.
+    </p>
+    <p>
+      Everything is sent over an encrypted connection (HTTPS). Our server runs on
+      <strong>Railway</strong>, in Singapore.
+    </p>
+
     <h2>How the data is used</h2>
     <p>
-      All processing happens <strong>on your device</strong>. CardialOS turns the data above into recovery,
-      training-load, and fitness readings using on-device calculations. Your threshold heart rates,
-      method choices, and app preferences are stored on your device only. Your date of birth, sex,
-      height, and weight are also saved to your account (see <em>Your account</em>), so the other
-      TinyApp apps you sign in to can use them without asking again.
+      Our server turns the data above into your recovery, training-load, and fitness readings, and the
+      app shows them to you. That is the only use. Your app preferences stay on your device. Your name
+      (if you enter one), date of birth, sex, height, and weight are also saved to your account (see <em>Your account</em>), so
+      the other TinyApp apps you sign in to can use them without asking again. Your health data is not
+      shared with those apps.
     </p>
 
     <h2>Your account</h2>
@@ -64,11 +94,11 @@
     <p>
       On our server we store that identifier, that email address, and session records — which app
       you signed in to, an identifier for the device, and timestamps — so you stay signed in and can
-      revoke your sessions; and the date of birth, sex, height, and weight you enter during setup or
-      in Profile, which the TinyApp apps you sign in to share; and, if you subscribe, the subscription
-      records described under <em>Purchases</em>. That is the complete list;
-      <strong>your health data is not on it</strong> and signing in does not sync or upload anything
-      the app has read from Apple Health.
+      revoke your sessions; and the name (if you enter one), date of birth, sex, height, and weight you
+      enter during setup or in Profile, which the TinyApp apps you sign in to share; and, if you subscribe, the subscription
+      records described under <em>Purchases</em>. Your CardialOS account also holds
+      <strong>the health data and entries described under <em>What is sent to our server</em></strong>,
+      linked to that identifier.
     </p>
 
     <h2>Purchases</h2>
@@ -89,8 +119,10 @@
     <h2>Lab reports</h2>
     <p>
       When you choose a lab report in the Biology tab, its contents are sent to Google Gemini, through
-      Google's Firebase AI Logic, to read the values from it. The values it finds are stored on your
-      device. The report is not sent to our server, and nothing is sent unless you choose a report.
+      Google's Firebase AI Logic, to read the values from it. Nothing is sent unless you choose a report.
+      The report itself is not sent to our server. Once a report has been read, the results found in it
+      (each value, its unit and reference range, any written findings, the report's date, and its file
+      name) are saved to your CardialOS account and on your device.
     </p>
 
     <h2>Photos</h2>
@@ -106,9 +138,9 @@
     <ul>
       <li>We do <strong>not</strong> sell, rent, or share your health data with anyone.</li>
       <li>We do <strong>not</strong> use your health data for advertising or marketing.</li>
-      <li>We do <strong>not</strong> transmit your health data off your device or to any server, except a
-        lab report you choose to read, as described above.</li>
-      <li>We do <strong>not</strong> link your account to your health data or to the diagnostics below.</li>
+      <li>We do <strong>not</strong> send your health data anywhere except our own server, as described
+        above, and Google Gemini for a lab report you choose to read.</li>
+      <li>We do <strong>not</strong> link your account to the diagnostics below.</li>
     </ul>
 
     <h2>Analytics &amp; diagnostics</h2>
@@ -128,6 +160,7 @@
     <p>
       We do <strong>not</strong> send your heart rate, HRV, sleep, workouts, or any other health values
       to these providers, and we do not use this data for advertising. We use it only to improve the app.
+      Our server's own logs record counts and errors, never your health values.
     </p>
 
     <h2>Location &amp; weather</h2>
@@ -156,18 +189,50 @@
       <li><strong>Android:</strong> Health Connect → App permissions → CardialOS.</li>
     </ul>
     <p>
-      <strong>Deleting the app removes its local data</strong> from your device; your underlying
-      Apple Health / Health Connect records are unaffected and remain under your control. Your
-      account is separate: to delete it, email
-      <a href="mailto:resources@thetinyapp.com">resources@thetinyapp.com</a> and we will remove the
-      account, its email and every session from our server within 30 days — existing sign-ins stop
-      working once that is done.
+      Revoking access stops new data being sent; what was already sent stays in your account until you
+      delete it. In CardialOS, <strong>Settings → Delete account or data</strong> offers two choices:
+    </p>
+    <ul>
+      <li><strong>Clear CardialOS data</strong> removes CardialOS's data from your device and hides it in
+        your account, so the app starts over. It is <strong>not erased</strong> from our server: it is
+        kept, hidden, until you delete your account.</li>
+      <li><strong>Delete your account</strong> erases your account and everything in it, from every
+        TinyApp app you use, as described below. Existing sign-ins stop working at once.</li>
+    </ul>
+    <p>
+      You can also ask us to delete your account by emailing
+      <a href="mailto:resources@thetinyapp.com">resources@thetinyapp.com</a>, and we will do it within
+      30 days. <strong>Deleting the app removes its local data</strong> from your device but not your
+      account; your underlying Apple Health / Health Connect records are unaffected and remain under
+      your control.
     </p>
 
     <h2>Data retention &amp; deletion</h2>
     <p>
-      Your health data is processed on your device and is never stored on our servers, so there is no
-      health data for us to retain. Your account data is kept until you ask us by email to delete the account. The anonymized product-usage and crash diagnostics described above
+      Your health data and entries are kept in your account until you delete the account. Each upload is
+      also kept exactly as it was sent for <strong>90 days</strong>, so that we can process it again if
+      we find a mistake in how it was read, and is then deleted.
+    </p>
+    <p>
+      Deleting something inside CardialOS (a sample you deleted in Apple Health, a water entry, a rating,
+      a lab report, or all of CardialOS's data with <em>Clear CardialOS data</em>) hides it everywhere in
+      the app but keeps it in your account. <strong>Only deleting your account erases your health
+      data.</strong>
+    </p>
+    <p>
+      When you delete your account, your account, its email, its sessions, your profile, and your health
+      data and entries are erased from our server. Your health data stops being readable at once and is
+      removed by a background job, normally within minutes. We keep the deleted account's identifier for
+      at least 30 days, only to refuse anything still arriving from a device that was signed in to it,
+      and an anonymous record that a deletion happened, with no identifier, name or email.
+    </p>
+    <p>
+      Our databases are backed up every night. The backups are encrypted, stored with
+      <strong>Cloudflare R2</strong>, and deleted after <strong>30 days</strong>, so data you have
+      deleted can remain in a backup for up to 30 days after it was erased.
+    </p>
+    <p>
+      The anonymized product-usage and crash diagnostics described above
       are retained by our providers (PostHog and Google Firebase) for up to <strong>12 months</strong>,
       after which they are deleted. <strong>Purchase records are kept after you delete your
       account</strong>, because accounting and tax law require us to keep records of sales and Apple
